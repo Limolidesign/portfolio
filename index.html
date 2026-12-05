@@ -835,7 +835,7 @@ html .hero .ko-cta:hover span{background:#fff;color:#000}
 .dk-hbg .dk-gl{opacity:.5}.dk-hbg .dk-gl2{opacity:.35}
 .dk-scrim{display:none}
 @media(min-width:601px){
-html .hero{height:calc(var(--hph) - 120px)!important;min-height:600px}
+html .hero{height:var(--hdh,calc(var(--hph) - 120px))!important;min-height:min(600px,var(--hdh,600px))}
 .hero-pin{height:100%}
 .ko-ar{display:none}
 .ko-end{padding-bottom:calc(clamp(70px,10vh,100px) - 40px)}
@@ -962,7 +962,7 @@ header.hero nav a,header.hero nav span,header.hero .nav a{text-shadow:0 3px 14px
 .ang-btn:hover,.ang-btn:focus-visible{background:rgba(255,255,255,.1)}
 .ang-btn:hover svg,.ang-btn:focus-visible svg{width:14px;margin-left:10px;opacity:1;transform:none}
 @media(hover:none){.ang-btn svg{width:14px;margin-left:10px;opacity:1;transform:none}}
-</style><style id="adj-2026-12">@media(min-width:601px){html nav{inset:28px var(--gutter) auto var(--gutter)!important}html{zoom:.9}html .hero{--hph:calc(100svh/.9)}}</style></head>
+</style><style id="adj-2026-12">@media(min-width:601px){html nav{inset:28px var(--gutter) auto var(--gutter)!important}html{zoom:.9}html .hero{--hph:calc(100svh/.9)}html{--hdh:calc(73.89svh/.9)}}</style></head>
 <body>
 <div id="intro" aria-hidden="true">
   <img class="i-logo" src="assets/logo.png" alt="" width="240" height="179">
@@ -1145,7 +1145,7 @@ if(rm){draw()}else requestAnimationFrame(f)})();</script>
 <script>(function(){function cl(r){if(r.type!==1||r.selectorText.indexOf(":hover")<0)return 0;var k=r.selectorText.split(",").filter(function(x){return x.indexOf(":hover")<0});if(!k.length)return 1;r.selectorText=k.join(",");return 0}
 function strip(){if(!(matchMedia("(hover:none)").matches||innerWidth<=600))return;for(var i=0;i<document.styleSheets.length;i++){var ss=document.styleSheets[i],rs;try{rs=ss.cssRules}catch(e){continue}for(var j=rs.length-1;j>=0;j--){var r=rs[j];try{if(r.type===1){if(cl(r))ss.deleteRule(j)}else if(r.type===4){for(var q=r.cssRules.length-1;q>=0;q--){if(cl(r.cssRules[q]))r.deleteRule(q)}}}catch(e){}}}}
 strip();addEventListener("load",strip)})();</script>
-<script>addEventListener("message",function(e){var d=e.data;if(d&&typeof d.v==="number"){if(d.type==="hero-h")document.documentElement.style.setProperty("--hmh",d.v+"svh");if(d.type==="hero-px")document.documentElement.style.setProperty("--hmh",d.v+"px")}});</script>
+<script>addEventListener("message",function(e){var d=e.data;if(d&&typeof d.v==="number"){if(d.type==="hero-h")document.documentElement.style.setProperty("--hmh",d.v+"svh");if(d.type==="hero-px")document.documentElement.style.setProperty("--hmh",d.v+"px");if(d.type==="hero-d"){if(d.v>0)document.documentElement.style.setProperty("--hdh",(d.v/.9)+"px");else document.documentElement.style.removeProperty("--hdh")}}});</script>
 <script>
 (function(){
   document.documentElement.classList.add('js');
