@@ -1006,7 +1006,7 @@ addEventListener('pointerup',function(){on=false},true);
     <a class="brand" href="#top" aria-label="Joe Limoli home"><img class="logo" src="assets/logo.png" alt="" width="35" height="26">LIMOLI DESIGN</a>
     <ul>
       <li><a class="label" href="#projects">Work</a></li>
-      <li><a class="label" href="#about">About</a></li>
+      <li><a class="label" href="#about">About</a></li><li><a class="label" href="#personal">Playground</a></li>
     </ul>
   </div>
   <a class="btn" href="mailto:joe@limolidesign.com">Email me</a>
@@ -1150,7 +1150,7 @@ addEventListener("resize",function(){if(!tm)return;unlock()})})();</script>
 var pin=document.createElement("a");pin.className="dk-pin";pin.href="#about";pin.setAttribute("aria-label","About me: meet Joe Limoli");cv.parentNode.appendChild(pin);
 var tip=document.createElement("a");tip.className="pin-tip";tip.href="#about";tip.innerHTML='<i></i><b>About me<svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12L12 2M5 2h7v7"/></svg></b>';document.body.appendChild(tip);
 var hov=false,aMin=-90*D,aMax=90*D,RHO=-12*D,ht=0,touch=matchMedia("(hover:none)").matches;
-function place(){var r=pin.getBoundingClientRect(),w=tip.offsetWidth||96,h=tip.offsetHeight||118,x=r.left+r.width/2-w/2,y=r.top+r.height/2-h-14;x=Math.max(8,Math.min(innerWidth-w-8,x));if(y<8)y=r.top+r.height/2+14;tip.style.transform="translate("+Math.round(x)+"px,"+Math.round(y)+"px)"}
+function place(){var z=parseFloat(getComputedStyle(document.documentElement).zoom)||1,r=pin.getBoundingClientRect(),w=(tip.offsetWidth||96)*z,h=(tip.offsetHeight||118)*z,x=r.left+r.width/2-w/2,y=r.top+r.height/2-h-14;x=Math.max(8,Math.min(innerWidth-w-8,x));if(y<8)y=r.top+r.height/2+14;tip.style.transform="translate("+Math.round(x/z)+"px,"+Math.round(y/z)+"px)"}
 function show(){clearTimeout(ht);hov=true;place();tip.classList.add("on")}
 function hide(){clearTimeout(ht);ht=setTimeout(function(){hov=false;if(!touch)tip.classList.remove("on")},140)}
 pin.addEventListener("mouseenter",show);pin.addEventListener("mouseleave",hide);pin.addEventListener("focus",show);pin.addEventListener("blur",hide);tip.addEventListener("mouseenter",show);tip.addEventListener("mouseleave",hide);
